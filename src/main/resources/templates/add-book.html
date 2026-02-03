@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm sách mới</title>
+</head>
+<body>
+<h2>Thêm sách mới</h2>
+<form th:action="@{/save-book}" th:object="${book}" method="post">
+    <p>
+        Tiêu đề: <input type="text" th:field="*{title}" required placeholder="Nhập tên sách"/>
+    </p>
+    <p>
+        Tác giả: <input type="text" th:field="*{author}" required placeholder="Nhập tên tác giả"/>
+    </p>
+    <button type="submit">Lưu lại</button>
+    <a th:href="@{/books-ui}">Hủy bỏ</a>
+</form>
+</body>
+</html>

@@ -26,6 +26,12 @@ public class BookService {
     }
 
     public void addBook(Book book) {
+        // Tìm ID lớn nhất hiện có, nếu danh sách trống thì bắt đầu từ 1
+        int maxId = books.stream()
+                .mapToInt(Book::getId)
+                .max()
+                .orElse(0);
+        book.setId(maxId + 1);
         books.add(book);
     }
 
